@@ -1,0 +1,155 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kirjaudu Matkahuoltoon",
+        "description": "matkahuolto.fi-tilisi sähköpostiosoite ja salasana.",
+        "data": {
+          "username": "Sähköpostiosoite",
+          "password": "Salasana"
+        },
+        "data_description": {
+          "username": "Sensori nimetään sen mukaan.",
+          "password": "Home Assistant säilyttää sen, jotta se voi tarvittaessa kirjautua uudelleen itse."
+        }
+      },
+      "settings": {
+        "title": "Asetukset",
+        "description": "Kirjauduttu tilille **{username}**. Asetuksia voi muuttaa myöhemmin kohdasta Määritä uudelleen.",
+        "data": {
+          "language": "Kieli",
+          "prioritize_undelivered": "Toimittamattomat paketit ensin",
+          "max_shipments": "Saapuvien pakettien enimmäismäärä",
+          "max_outgoing_shipments": "Lähetettyjen pakettien enimmäismäärä",
+          "stale_shipment_day_limit": "Päiviä, kunnes toimittamaton paketti piilotetaan",
+          "completed_shipment_day_shown": "Päiviä, kunnes toimitettu paketti piilotetaan",
+          "pickup_code": "Noutokoodi"
+        },
+        "data_description": {
+          "language": "Kieli, jolla pakettien tapahtumat kuvataan.",
+          "prioritize_undelivered": "Kun paketteja on enemmän kuin enimmäismäärä, toimittamattomat näytetään ennen toimitettuja.",
+          "max_shipments": "Montako saapuvaa pakettia sensori listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_outgoing_shipments": "Montako lähetettyä pakettia sensori listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "stale_shipment_day_limit": "Lasketaan paketin viimeisimmästä tapahtumasta. Jotkin paketit jäävät jakeluun pysyvästi.",
+          "completed_shipment_day_shown": "Lasketaan toimituksesta.",
+          "pickup_code": "Koodi paketin noutamista varten. Oletuksena pois päältä, koska tieto on arkaluontoista."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Kirjaudu uudelleen",
+        "description": "Matkahuolto ei enää hyväksy tilin **{username}** tallennettua kirjautumista. Anna salasana ja tarvittaessa uusi sähköpostiosoite.",
+        "data": {
+          "username": "Sähköpostiosoite",
+          "password": "Salasana"
+        },
+        "data_description": {
+          "username": "Uusi osoite, jos tilin sähköposti on vaihtunut. Entiteettien tunnukset pysyvät ennallaan.",
+          "password": "Home Assistant säilyttää sen, jotta se voi tarvittaessa kirjautua uudelleen itse."
+        }
+      },
+      "reconfigure": {
+        "title": "Matkahuolto paketinseuranta",
+        "description": "**{username}**",
+        "menu_options": {
+          "reconfigure_settings": "Muuta asetuksia",
+          "reconfigure_login": "Kirjaudu uudelleen"
+        }
+      },
+      "reconfigure_settings": {
+        "title": "Muuta asetuksia",
+        "description": "**{username}**",
+        "data": {
+          "language": "Kieli",
+          "prioritize_undelivered": "Toimittamattomat paketit ensin",
+          "max_shipments": "Saapuvien pakettien enimmäismäärä",
+          "max_outgoing_shipments": "Lähetettyjen pakettien enimmäismäärä",
+          "stale_shipment_day_limit": "Päiviä, kunnes toimittamaton paketti piilotetaan",
+          "completed_shipment_day_shown": "Päiviä, kunnes toimitettu paketti piilotetaan",
+          "pickup_code": "Noutokoodi"
+        },
+        "data_description": {
+          "language": "Kieli, jolla pakettien tapahtumat kuvataan.",
+          "prioritize_undelivered": "Kun paketteja on enemmän kuin enimmäismäärä, toimittamattomat näytetään ennen toimitettuja.",
+          "max_shipments": "Montako saapuvaa pakettia sensori listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_outgoing_shipments": "Montako lähetettyä pakettia sensori listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "stale_shipment_day_limit": "Lasketaan paketin viimeisimmästä tapahtumasta. Jotkin paketit jäävät jakeluun pysyvästi.",
+          "completed_shipment_day_shown": "Lasketaan toimituksesta.",
+          "pickup_code": "Koodi paketin noutamista varten."
+        }
+      },
+      "reconfigure_login": {
+        "title": "Kirjaudu uudelleen",
+        "description": "Tilin **{username}** salasana tai sähköpostiosoite, jos ne ovat vaihtuneet.",
+        "data": {
+          "username": "Sähköpostiosoite",
+          "password": "Salasana"
+        },
+        "data_description": {
+          "username": "Uusi osoite, jos tilin sähköposti on vaihtunut. Entiteettien tunnukset pysyvät ennallaan.",
+          "password": "Home Assistant säilyttää sen, jotta se voi tarvittaessa kirjautua uudelleen itse."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Väärä sähköpostiosoite tai salasana.",
+      "login_rejected": "Matkahuolto torjui kirjautumisen jo ennen salasanan tarkistusta. Integraatio saattaa tarvita päivityksen.",
+      "cannot_connect": "Matkahuoltoon ei saatu yhteyttä. Yritä hetken päästä uudelleen.",
+      "wrong_account": "Kirjauduit toiselle Matkahuolto-tilille. Kirjaudu tilille {username}."
+    },
+    "abort": {
+      "already_configured": "Tämä tili on jo lisätty.",
+      "reauth_successful": "Kirjauduttu uudelleen.",
+      "reconfigure_successful": "Tallennettu."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "fi": "Suomi",
+        "en": "English"
+      }
+    },
+    "pickup_code": {
+      "options": {
+        "none": "Ei lisätä",
+        "code": "Lisätään"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "package": {
+        "name": "Paketti",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_package": "Uusi paketti",
+              "moved": "Siirtyi",
+              "ready_for_pickup": "Noudettavissa",
+              "delivered": "Toimitettu"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "on_the_way": {
+        "name": "Saapuvat matkalla"
+      },
+      "ready_for_pickup": {
+        "name": "Saapuvat noudettavissa"
+      },
+      "outgoing_on_the_way": {
+        "name": "Lähetetyt matkalla"
+      },
+      "outgoing_ready_for_pickup": {
+        "name": "Lähetetyt noudettavissa"
+      }
+    }
+  },
+  "device": {
+    "account": {
+      "name": "Matkahuolto ({username})"
+    }
+  }
+}

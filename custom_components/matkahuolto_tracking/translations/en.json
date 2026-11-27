@@ -1,0 +1,155 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Log in to Matkahuolto",
+        "description": "The email address and password of your matkahuolto.fi account.",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The sensor is named after it.",
+          "password": "Kept by Home Assistant, so it can log in again by itself when needed."
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Logged in as **{username}**. These can be changed later with Reconfigure.",
+        "data": {
+          "language": "Language",
+          "prioritize_undelivered": "Undelivered packages first",
+          "max_shipments": "Maximum number of incoming packages",
+          "max_outgoing_shipments": "Maximum number of sent packages",
+          "stale_shipment_day_limit": "Days until undelivered packages are hidden",
+          "completed_shipment_day_shown": "Days until delivered packages are hidden",
+          "pickup_code": "Pickup code"
+        },
+        "data_description": {
+          "language": "Language of the package event descriptions.",
+          "prioritize_undelivered": "When there are more packages than the maximum, undelivered ones are listed before delivered ones.",
+          "max_shipments": "How many incoming packages the sensor lists. Set it to 0 to leave incoming packages out altogether, from the counts and events too.",
+          "max_outgoing_shipments": "How many sent packages the sensor lists. Set it to 0 to leave sent packages out altogether, from the counts and events too.",
+          "stale_shipment_day_limit": "Counted from the package's latest event. Some packages stay in delivery for good.",
+          "completed_shipment_day_shown": "Counted from the delivery.",
+          "pickup_code": "A code for collecting the package. Off by default as this is sensitive data."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again",
+        "description": "Matkahuolto no longer accepts the saved login of **{username}**. Enter the password, and the new email address if it has changed.",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The new one, if the account's email address has changed. The entities keep their IDs.",
+          "password": "Kept by Home Assistant, so it can log in again by itself when needed."
+        }
+      },
+      "reconfigure": {
+        "title": "Matkahuolto package tracking",
+        "description": "**{username}**",
+        "menu_options": {
+          "reconfigure_settings": "Change settings",
+          "reconfigure_login": "Log in again"
+        }
+      },
+      "reconfigure_settings": {
+        "title": "Change settings",
+        "description": "**{username}**",
+        "data": {
+          "language": "Language",
+          "prioritize_undelivered": "Undelivered packages first",
+          "max_shipments": "Maximum number of incoming packages",
+          "max_outgoing_shipments": "Maximum number of sent packages",
+          "stale_shipment_day_limit": "Days until undelivered packages are hidden",
+          "completed_shipment_day_shown": "Days until delivered packages are hidden",
+          "pickup_code": "Pickup code"
+        },
+        "data_description": {
+          "language": "Language of the package event descriptions.",
+          "prioritize_undelivered": "When there are more packages than the maximum, undelivered ones are listed before delivered ones.",
+          "max_shipments": "How many incoming packages the sensor lists. Set it to 0 to leave incoming packages out altogether, from the counts and events too.",
+          "max_outgoing_shipments": "How many sent packages the sensor lists. Set it to 0 to leave sent packages out altogether, from the counts and events too.",
+          "stale_shipment_day_limit": "Counted from the package's latest event. Some packages stay in delivery for good.",
+          "completed_shipment_day_shown": "Counted from the delivery.",
+          "pickup_code": "A code for collecting the package."
+        }
+      },
+      "reconfigure_login": {
+        "title": "Log in again",
+        "description": "The password or email address of **{username}**, if they have changed.",
+        "data": {
+          "username": "Email address",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "The new one, if the account's email address has changed. The entities keep their IDs.",
+          "password": "Kept by Home Assistant, so it can log in again by itself when needed."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email address or password.",
+      "login_rejected": "Matkahuolto turned the login away before checking the password. The integration may need an update.",
+      "cannot_connect": "Matkahuolto couldn't be reached. Try again in a moment.",
+      "wrong_account": "That login is for another Matkahuolto account. Log in as {username}."
+    },
+    "abort": {
+      "already_configured": "This account has already been added.",
+      "reauth_successful": "Logged in again.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "fi": "Suomi",
+        "en": "English"
+      }
+    },
+    "pickup_code": {
+      "options": {
+        "none": "Don't add",
+        "code": "Add"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "package": {
+        "name": "Package",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_package": "New package",
+              "moved": "Moved",
+              "ready_for_pickup": "Ready for pickup",
+              "delivered": "Delivered"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "on_the_way": {
+        "name": "Incoming on the way"
+      },
+      "ready_for_pickup": {
+        "name": "Incoming ready for pickup"
+      },
+      "outgoing_on_the_way": {
+        "name": "Sent on the way"
+      },
+      "outgoing_ready_for_pickup": {
+        "name": "Sent ready for pickup"
+      }
+    }
+  },
+  "device": {
+    "account": {
+      "name": "Matkahuolto ({username})"
+    }
+  }
+}

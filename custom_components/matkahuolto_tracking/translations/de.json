@@ -1,0 +1,155 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "Bei Matkahuolto anmelden",
+                "description": "E-Mail-Adresse und Passwort deines Kontos bei matkahuolto.fi.",
+                "data": {
+                    "username": "E-Mail-Adresse",
+                    "password": "Passwort"
+                },
+                "data_description": {
+                    "username": "Der Sensor wird nach dieser Adresse benannt.",
+                    "password": "Home Assistant speichert das Passwort, um sich bei Bedarf automatisch erneut anzumelden."
+                }
+            },
+            "settings": {
+                "title": "Einstellungen",
+                "description": "Angemeldet als **{username}**. Du kannst diese Einstellungen später über „Neu konfigurieren“ ändern.",
+                "data": {
+                    "language": "Sprache",
+                    "prioritize_undelivered": "Noch nicht zugestellte Pakete zuerst",
+                    "max_shipments": "Maximale Anzahl eingehender Pakete",
+                    "max_outgoing_shipments": "Maximale Anzahl versendeter Pakete",
+                    "stale_shipment_day_limit": "Tage bis zum Ausblenden nicht zugestellter Pakete",
+                    "completed_shipment_day_shown": "Tage bis zum Ausblenden zugestellter Pakete",
+                    "pickup_code": "Abholcode"
+                },
+                "data_description": {
+                    "language": "Sprache der Beschreibungen im Sendungsverlauf.",
+                    "prioritize_undelivered": "Wenn die Anzahl der Pakete das Maximum überschreitet, werden noch nicht zugestellte Pakete zuerst aufgeführt.",
+                    "max_shipments": "Anzahl der eingehenden Pakete in der Sensorliste. Bei 0 werden eingehende Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "max_outgoing_shipments": "Anzahl der versendeten Pakete in der Sensorliste. Bei 0 werden versendete Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "stale_shipment_day_limit": "Gezählt ab dem letzten Ereignis im Sendungsverlauf. Manche Pakete bleiben dauerhaft im Status „In Zustellung“.",
+                    "completed_shipment_day_shown": "Gezählt ab der Zustellung.",
+                    "pickup_code": "Ein Code zur Abholung des Pakets. Da es sich um sensible Daten handelt, ist diese Option standardmäßig deaktiviert."
+                }
+            },
+            "reauth_confirm": {
+                "title": "Erneut anmelden",
+                "description": "Matkahuolto akzeptiert die gespeicherte Anmeldung für **{username}** nicht mehr. Gib das Passwort und bei einer Änderung auch die neue E-Mail-Adresse ein.",
+                "data": {
+                    "username": "E-Mail-Adresse",
+                    "password": "Passwort"
+                },
+                "data_description": {
+                    "username": "Falls sich die E-Mail-Adresse des Kontos geändert hat, gib die neue Adresse ein. Die Entitäten behalten ihre IDs.",
+                    "password": "Home Assistant speichert das Passwort, um sich bei Bedarf automatisch erneut anzumelden."
+                }
+            },
+            "reconfigure": {
+                "title": "Matkahuolto-Sendungsverfolgung",
+                "description": "**{username}**",
+                "menu_options": {
+                    "reconfigure_settings": "Einstellungen ändern",
+                    "reconfigure_login": "Erneut anmelden"
+                }
+            },
+            "reconfigure_settings": {
+                "title": "Einstellungen ändern",
+                "description": "**{username}**",
+                "data": {
+                    "language": "Sprache",
+                    "prioritize_undelivered": "Noch nicht zugestellte Pakete zuerst",
+                    "max_shipments": "Maximale Anzahl eingehender Pakete",
+                    "max_outgoing_shipments": "Maximale Anzahl versendeter Pakete",
+                    "stale_shipment_day_limit": "Tage bis zum Ausblenden nicht zugestellter Pakete",
+                    "completed_shipment_day_shown": "Tage bis zum Ausblenden zugestellter Pakete",
+                    "pickup_code": "Abholcode"
+                },
+                "data_description": {
+                    "language": "Sprache der Beschreibungen im Sendungsverlauf.",
+                    "prioritize_undelivered": "Wenn die Anzahl der Pakete das Maximum überschreitet, werden noch nicht zugestellte Pakete zuerst aufgeführt.",
+                    "max_shipments": "Anzahl der eingehenden Pakete in der Sensorliste. Bei 0 werden eingehende Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "max_outgoing_shipments": "Anzahl der versendeten Pakete in der Sensorliste. Bei 0 werden versendete Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "stale_shipment_day_limit": "Gezählt ab dem letzten Ereignis im Sendungsverlauf. Manche Pakete bleiben dauerhaft im Status „In Zustellung“.",
+                    "completed_shipment_day_shown": "Gezählt ab der Zustellung.",
+                    "pickup_code": "Ein Code zur Abholung des Pakets."
+                }
+            },
+            "reconfigure_login": {
+                "title": "Erneut anmelden",
+                "description": "Passwort oder E-Mail-Adresse von **{username}**, falls sich diese geändert haben.",
+                "data": {
+                    "username": "E-Mail-Adresse",
+                    "password": "Passwort"
+                },
+                "data_description": {
+                    "username": "Falls sich die E-Mail-Adresse des Kontos geändert hat, gib die neue Adresse ein. Die Entitäten behalten ihre IDs.",
+                    "password": "Home Assistant speichert das Passwort, um sich bei Bedarf automatisch erneut anzumelden."
+                }
+            }
+        },
+        "error": {
+            "invalid_auth": "Falsche E-Mail-Adresse oder falsches Passwort.",
+            "login_rejected": "Matkahuolto hat die Anmeldung bereits vor der Passwortprüfung abgelehnt. Möglicherweise benötigt die Integration ein Update.",
+            "cannot_connect": "Matkahuolto ist nicht erreichbar. Versuche es gleich noch einmal.",
+            "wrong_account": "Diese Anmeldung gehört zu einem anderen Matkahuolto-Konto. Melde dich als {username} an."
+        },
+        "abort": {
+            "already_configured": "Dieses Konto wurde bereits hinzugefügt.",
+            "reauth_successful": "Erneut angemeldet.",
+            "reconfigure_successful": "Gespeichert."
+        }
+    },
+    "selector": {
+        "language": {
+            "options": {
+                "fi": "Finnisch",
+                "en": "Englisch"
+            }
+        },
+        "pickup_code": {
+            "options": {
+                "none": "Nicht hinzufügen",
+                "code": "Hinzufügen"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "package": {
+                "name": "Paket",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "new_package": "Neues Paket",
+                            "moved": "Weitertransportiert",
+                            "ready_for_pickup": "Abholbereit",
+                            "delivered": "Zugestellt"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "on_the_way": {
+                "name": "Eingehend und unterwegs"
+            },
+            "ready_for_pickup": {
+                "name": "Eingehend und abholbereit"
+            },
+            "outgoing_on_the_way": {
+                "name": "Versendet und unterwegs"
+            },
+            "outgoing_ready_for_pickup": {
+                "name": "Versendet und abholbereit"
+            }
+        }
+    },
+    "device": {
+        "account": {
+            "name": "Matkahuolto ({username})"
+        }
+    }
+}
